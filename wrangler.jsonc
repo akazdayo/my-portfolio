@@ -1,6 +1,9 @@
 {
     "name": "my-portfolio",
-    "main": "src/pages/index.astro",
-    "compatibility_date": "2025-9-22",
+    "main": "./dist/_worker.js",
+    "assets": {
+        "directory": "./dist/client"
+    },
+    "compatibility_date": "2025-09-22",
     "workers_dev": false
 }
