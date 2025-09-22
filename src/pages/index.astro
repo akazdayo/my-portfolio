@@ -9,35 +9,6 @@ import AboutSection from "@/components/portfolio/AboutSection.astro";
 import ContactSection from "@/components/portfolio/ContactSection.astro";
 import PageFooter from "@/components/portfolio/PageFooter.astro";
 import "@/styles/global.css";
-import type { GithubRepo } from "@/lib/github-types";
-import { fetchGithubRepos, GITHUB_USERNAME } from "@/lib/github";
-
-let initialRepos: GithubRepo[] = [];
-let repoError: string | null = null;
-let fetchedAt: string | undefined = undefined;
-let fromCache = false;
-
-try {
-	const data = await fetchGithubRepos();
-	initialRepos = data.repos;
-	fetchedAt = data.fetchedAt;
-	fromCache = data.fromCache;
-} catch (error) {
-	const err = error as { message?: string };
-	repoError = err.message ?? "Failed to fetch repositories";
-}
-
-// Cache responses for up to 30 minutes when running with an SSR adapter.
-const response = Astro.response;
-
-if (response) {
-	try {
-		response.headers.set("Cache-Control", "public, max-age=0, s-maxage=1800");
-		response.headers.set("X-GitHub-Repos-Cache", fromCache ? "HIT" : "MISS");
-	} catch (err) {
-		console.error("Failed to set response headers", err);
-	}
-}
 ---
 
 <Layout
@@ -49,13 +20,7 @@ if (response) {
 		<Header />
 		<Hero />
 		<SelectedWork />
-		<RepoSection
-			client:visible
-			initialRepos={initialRepos}
-			error={repoError}
-			fetchedAt={fetchedAt}
-			githubUsername={GITHUB_USERNAME}
-		/>
+		<RepoSection client:visible />
 		<AboutSection />
 		<TimelineSection />
 		<ContactSection />

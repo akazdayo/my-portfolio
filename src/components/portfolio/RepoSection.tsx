@@ -1,28 +1,65 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Github, GitFork, History, Search, Star } from "lucide-react";
-import type { GithubRepo } from "@/lib/github-types";
 
-type RepoSectionProps = {
-  initialRepos: GithubRepo[];
-  error?: string | null;
-  fetchedAt?: string;
-  githubUsername: string;
+const GITHUB_USERNAME = "akazdayo"; // ← あなたのユーザー名に変更
+const PER_PAGE = 100; // GitHub API の最大値
+
+type Repo = {
+  id: number;
+  name: string;
+  html_url: string;
+  description: string | null;
+  language: string | null;
+  stargazers_count: number;
+  forks_count: number;
+  updated_at: string;
+  topics?: string[];
 };
 
-export default function RepoSection({
-  initialRepos,
-  error,
-  fetchedAt,
-  githubUsername,
-}: RepoSectionProps) {
-  const repos = initialRepos ?? [];
+export default function RepoSection() {
+  const [repos, setRepos] = useState<Repo[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const [q, setQ] = useState("");
   const [lang, setLang] = useState("All");
   const [sort, setSort] = useState<"updated" | "stars" | "name">("stars");
-  const [visible, setVisible] = useState(3);
+
+  useEffect(() => {
+    const fetchOnceOrTwice = async () => {
+      try {
+        setLoading(true);
+        setError(null);
+        const headers = { Accept: "application/vnd.github+json" } as RequestInit["headers"];
+
+        const res1 = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=${PER_PAGE}&page=1`, { headers });
+        if (!res1.ok) throw new Error(`GitHub API error: ${res1.status}`);
+        const data1: Repo[] = await res1.json();
+
+        let combined = data1;
+
+        const link = res1.headers.get("Link") || "";
+        const hasNext = /<([^>]+)>; rel="next"/i.test(link);
+        if (hasNext) {
+          const res2 = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=${PER_PAGE}&page=2`, { headers });
+          if (!res2.ok) throw new Error(`GitHub API error: ${res2.status}`);
+          const data2: Repo[] = await res2.json();
+          combined = [...data1, ...data2];
+        }
+
+        setRepos(combined);
+      } catch (e) {
+        const err = e as { message?: string };
+        setError(err.message || "Failed to fetch repositories");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchOnceOrTwice();
+  }, []);
 
   const languages = useMemo(() => {
     const s = new Set<string>();
@@ -31,7 +68,7 @@ export default function RepoSection({
   }, [repos]);
 
   const filteredSorted = useMemo(() => {
-    return repos
+    return (repos || [])
       .filter((r) => (lang === "All" ? true : r.language === lang))
       .filter((r) => {
         if (!q) return true;
@@ -45,20 +82,14 @@ export default function RepoSection({
       });
   }, [repos, lang, q, sort]);
 
+  const [visible, setVisible] = useState(3);
   const showMore = () => setVisible((v) => Math.min(v + 9, filteredSorted.length));
-
-  const cachedAtLabel = useMemo(() => {
-    if (!fetchedAt) return null;
-    const date = new Date(fetchedAt);
-    if (Number.isNaN(date.getTime())) return null;
-    return date.toLocaleString();
-  }, [fetchedAt]);
 
   return (
     <section className="px-6 md:px-12 py-16 bg-white/60 border-y border-[#e7e1d7]">
       <div className="flex items-end justify-between gap-4 flex-wrap mb-6">
         <h3 className="text-2xl md:text-3xl font-semibold">All Repositories</h3>
-        <a href={`https://github.com/${githubUsername}`} target="_blank" className="text-sm text-[#b45309] inline-flex items-center gap-2" rel="noreferrer">
+        <a href={`https://github.com/${GITHUB_USERNAME}`} target="_blank" className="text-sm text-[#b45309] inline-flex items-center gap-2" rel="noreferrer">
           <Github className="h-4 w-4" /> View on GitHub
         </a>
       </div>
@@ -89,10 +120,7 @@ export default function RepoSection({
         </select>
       </div>
 
-      <p className="text-sm text-[#6b7280] mb-4">
-        {filteredSorted.length} repositories • Server cache ≤ 30 min
-        {cachedAtLabel && <span className="ml-2">(cached: {cachedAtLabel})</span>}
-      </p>
+      <p className="text-sm text-[#6b7280] mb-4">{filteredSorted.length} repositories • API fetch ≤ 2</p>
 
       <div className="grid md:grid-cols-3 gap-6 md:gap-8">
         {filteredSorted.slice(0, visible).map((r) => (
@@ -135,7 +163,8 @@ export default function RepoSection({
         </div>
       )}
 
-      {error && !repos.length && <p className="mt-4 text-sm text-red-600">{error}</p>}
+      {loading && <p className="mt-6 text-sm text-[#6b7280]">Loading repositories…</p>}
+      {error && <p className="mt-4 text-sm text-red-600">{error}</p>}
     </section>
   );
 }
