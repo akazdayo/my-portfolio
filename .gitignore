@@ -1,7 +1,5 @@
 # build output
-dist/_astro/
-dist/favicon.svg
-dist/index.html
+dist/
 
 # generated types
 .astro/

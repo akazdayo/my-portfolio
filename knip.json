@@ -1,0 +1,9 @@
+{
+    "entry": [
+        "index.{js,ts,astro}",
+        "src/index.{js,ts,astro}"
+    ],
+    "project": [
+        "**/*.{js,ts,astro}"
+    ]
+}
