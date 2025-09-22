@@ -2,7 +2,7 @@
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Hero from "@/components/Hero.astro";
-import SelectedWork from "@/components/portfolio/SelectedWork";
+import SelectedWork from "@/components/portfolio/SelectedWork.astro";
 import RepoSection from "@/components/portfolio/RepoSection";
 import TimelineSection from "@/components/portfolio/TimelineSection.astro";
 import AboutSection from "@/components/portfolio/AboutSection.astro";
@@ -19,7 +19,7 @@ import "@/styles/global.css";
 	<div class="min-h-screen bg-[#f7f3ee] text-[#2f3137] antialiased">
 		<Header />
 		<Hero />
-		<SelectedWork client:load />
+		<SelectedWork />
 		<RepoSection client:visible />
 		<AboutSection />
 		<TimelineSection />
