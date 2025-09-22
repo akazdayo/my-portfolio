@@ -1,0 +1,6 @@
+{
+    "name": "my-portfolio",
+    "main": "src/pages/index.astro",
+    "compatibility_date": "2025-9-22",
+    "workers_dev": false
+}
