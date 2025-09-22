@@ -15,5 +15,9 @@ export default defineConfig({
     plugins: [tailwindcss()]
   },
 
-  adapter: cloudflare()
+  adapter: cloudflare(),
+
+  build: {
+    inlineStylesheets: 'always'
+  }
 });
