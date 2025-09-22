@@ -1,6 +1,7 @@
 {
     "name": "portfolio",
-    "main": "./dist/_worker.js",
     "compatibility_date": "2025-09-22",
-    "workers_dev": false
+    "assets": {
+        "directory": "./dist"
+    }
 }
