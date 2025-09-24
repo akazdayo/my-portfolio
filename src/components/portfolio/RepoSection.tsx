@@ -3,11 +3,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Github, GitFork, History, Search, Star } from "lucide-react";
 
-const GITHUB_USERNAME = "akazdayo"; // ← あなたのユーザー名に変更
+const GITHUB_USERNAME = "akazdayo";
 
 type Repo = {
   id: number;
   name: string;
+  full_name?: string;
   html_url: string;
   description: string | null;
   language: string | null;
@@ -15,7 +16,11 @@ type Repo = {
   forks_count: number;
   updated_at: string;
   topics?: string[];
+  owner?: string;
 };
+
+const getDisplayName = (repo: Repo) =>
+  repo.owner && repo.owner !== GITHUB_USERNAME ? `${repo.owner}/${repo.name}` : repo.name;
 
 export default function RepoSection() {
   const [repos, setRepos] = useState<Repo[]>([]);
@@ -57,13 +62,13 @@ export default function RepoSection() {
       .filter((r) => (lang === "All" ? true : r.language === lang))
       .filter((r) => {
         if (!q) return true;
-        const target = `${r.name} ${r.description || ""} ${(r.topics || []).join(" ")}`.toLowerCase();
+        const target = `${getDisplayName(r)} ${r.full_name || ""} ${r.description || ""} ${(r.topics || []).join(" ")}`.toLowerCase();
         return target.includes(q.toLowerCase());
       })
       .sort((a, b) => {
         if (sort === "updated") return +new Date(b.updated_at) - +new Date(a.updated_at);
         if (sort === "stars") return (b.stargazers_count || 0) - (a.stargazers_count || 0);
-        return a.name.localeCompare(b.name);
+        return getDisplayName(a).localeCompare(getDisplayName(b));
       });
   }, [repos, lang, q, sort]);
 
@@ -108,12 +113,15 @@ export default function RepoSection() {
       <p className="text-sm text-[#6b7280] mb-4">{filteredSorted.length} repositories • Build-time snapshot</p>
 
       <div className="grid md:grid-cols-3 gap-6 md:gap-8">
-        {filteredSorted.slice(0, visible).map((r) => (
-          <a key={r.id} href={r.html_url} target="_blank" className="block" rel="noreferrer">
-            <Card className="bg-white/80 backdrop-blur border-[#e7e1d7] rounded-2xl shadow-sm hover:shadow transition-shadow">
-              <CardContent className="p-6">
-                <div className="mb-3 flex items-center justify-between">
-                  <h4 className="text-base md:text-lg font-semibold truncate mr-2">{r.name}</h4>
+        {filteredSorted.slice(0, visible).map((r) => {
+          const displayName = getDisplayName(r);
+
+          return (
+            <a key={r.id} href={r.html_url} target="_blank" className="block" rel="noreferrer">
+              <Card className="bg-white/80 backdrop-blur border-[#e7e1d7] rounded-2xl shadow-sm hover:shadow transition-shadow">
+                <CardContent className="p-6">
+                  <div className="mb-3 flex items-center justify-between">
+                    <h4 className="text-base md:text-lg font-semibold truncate mr-2">{displayName}</h4>
                   {r.language && (
                     <span className="text-xs rounded-full border border-[#fae8c8] bg-[#fffbeb] px-2 py-1 text-[#a16207]">{r.language}</span>
                   )}
@@ -135,9 +143,10 @@ export default function RepoSection() {
                   </span>
                 </div>
               </CardContent>
-            </Card>
-          </a>
-        ))}
+              </Card>
+            </a>
+          );
+        })}
       </div>
 
       {visible < filteredSorted.length && (
