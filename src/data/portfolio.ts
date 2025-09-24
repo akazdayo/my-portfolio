@@ -8,7 +8,6 @@ export type Project = {
 };
 
 export type TimelineItem = {
-  id: string;
   period: string;
   title: string;
   org: string;
@@ -55,46 +54,70 @@ export const projects: Project[] = [
 
 export const timeline: TimelineItem[] = [
   {
-    id: "2024-present",
-    period: "2024 – Present",
-    title: "Senior Full‑Stack Engineer",
-    org: "Acme Co.",
+    period: "2025 – Present",
+    title: "未踏ジュニア 25年度採択",
+    org: "Mitou Junior.",
     description:
-      "Next.js/Edgeを基盤に大規模フロントを刷新。LCPを平均35%改善し、デザインシステムを主導。",
-    tags: ["Next.js", "Edge", "Design System", "A/B"],
-    highlights: [
-      "SSR最適化と画像戦略で初期描画を高速化",
-      "アクセシビリティ監査と自動テストを導入",
-    ],
+      "独立したLLMエージェントを複数体連携させ、会話することができるバックエンドフレームワークの開発。",
+    tags: ["TypeScript", "Rust", "libp2p", "LLM"],
+    highlights: [],
   },
   {
-    id: "2022-2024",
-    period: "2022 – 2024",
-    title: "Full‑Stack Engineer",
-    org: "Startup, Inc.",
-    description:
-      "B2B SaaSの新規開発をリード。APIとワークフローを再設計し、リリースサイクルを短縮。",
-    tags: ["Remix", "PostgreSQL", "AWS", "CI/CD"],
-    highlights: [
-      "型安全なAPIへ移行し障害率を低減",
-      "自動デプロイ/プレビューで開発体験を改善",
-    ],
+    period: "2025 – 2028",
+    title: "N高等学校",
+    org: "在学",
+    description: "",
+    tags: [],
   },
   {
-    id: "2019-2022",
-    period: "2019 – 2022",
-    title: "Frontend Engineer / Freelance",
-    org: "Freelance",
-    description:
-      "複数プロダクトのUI再設計・高速化を支援。設計レビューと実装を一気通貫で担当。",
-    tags: ["React", "Design System", "Perf"],
+    period: "15 February 2025", 
+    title: "Open Hack U 2025 Nagoya",
+    org: "Hackathon",
+    description: "最優秀賞、HappyHacking賞受賞。LLMを用いた物理問題可視化Webアプリを開発。",
+    tags: ["Next.js", "Python", "FastAPI", "LLM"],
+    highlights: ["最優秀賞", "HappyHacking賞"],
   },
   {
-    id: "2016-2019",
-    period: "2016 – 2019",
-    title: "Computer Science",
-    org: "University",
-    description: "HCI/アルゴリズムを専攻。個人開発でWebアプリを多数制作。",
-    tags: ["CS", "HCI"],
+    period: "2025",
+    title: "Hack with AI",
+    org: "Hackathon",
+    description:
+      "生成AIを活用したプロダクトで準優勝。",
+    tags: ["LLM", "Product Design"],
+    highlights: ["準優勝"],
+  },
+  {
+    period: "2025",
+    title: "Hack 1 グランプリ",
+    org: "未踏関連イベント",
+    description:
+      "未踏周辺コミュニティ主催のHack 1 グランプリで日テレ賞を受賞。",
+    tags: ["Hackathon"],
+    highlights: ["日テレ賞"],
+  },
+  {
+    period: "2024",
+    title: "Coyote AI Competition",
+    org: "名古屋大学",
+    description: "名古屋大学非公認サークルjack主催のCoyote AI Competitionで準優勝。AIの社会実装をテーマに企画・開発。",
+    tags: ["AI", "Hackathon"],
+    highlights: ["準優勝"],
+  },
+  {
+    period: "2023年度",
+    title: "アプリ甲子園",
+    org: "23年度 1次選考通過",
+    description: "アプリ甲子園23年度で一次選考を突破し、プロダクトの完成度を評価された。",
+    tags: ["Web", "Contest", "Image Processing"],
+    highlights: ["23年度 1次選考通過"],
+  },
+  {
+    period: "2022 – 2025",
+    title: "N中等部",
+    org: "卒業",
+    description:
+      "オンラインでプログラミングを沢山学びました。",
+    tags: [],
+    highlights: [],
   },
 ];
