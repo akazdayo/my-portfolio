@@ -89,9 +89,9 @@ export const timeline: TimelineItem[] = [
   {
     period: "2025",
     title: "Hack 1 グランプリ",
-    org: "未踏関連イベント",
+    org: "Hackathon",
     description:
-      "未踏周辺コミュニティ主催のHack 1 グランプリで日テレ賞を受賞。",
+      "Hack 1 グランプリで日テレ賞を受賞。",
     tags: ["Hackathon"],
     highlights: ["日テレ賞"],
   },
@@ -104,7 +104,7 @@ export const timeline: TimelineItem[] = [
     highlights: ["準優勝"],
   },
   {
-    period: "2023年度",
+    period: "2023",
     title: "アプリ甲子園",
     org: "23年度 1次選考通過",
     description: "アプリ甲子園23年度で一次選考を突破し、プロダクトの完成度を評価された。",
