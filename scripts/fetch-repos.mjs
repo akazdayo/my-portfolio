@@ -74,7 +74,7 @@ async function main() {
   const outDir = resolve(__dirname, '../public');
   await mkdir(outDir, { recursive: true });
   const outPath = resolve(outDir, OUTPUT_FILE);
-  await writeFile(outPath, JSON.stringify(trimmed, null, 2), 'utf8');
+  await writeFile(outPath, JSON.stringify(trimmed), 'utf8');
   console.log(`[fetch-repos] Saved ${trimmed.length} repositories to public/${OUTPUT_FILE}`);
 }
 
