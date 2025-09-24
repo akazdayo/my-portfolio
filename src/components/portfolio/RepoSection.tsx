@@ -4,7 +4,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Github, GitFork, History, Search, Star } from "lucide-react";
 
 const GITHUB_USERNAME = "akazdayo"; // ← あなたのユーザー名に変更
-const PER_PAGE = 100; // GitHub API の最大値
 
 type Repo = {
   id: number;
@@ -28,28 +27,14 @@ export default function RepoSection() {
   const [sort, setSort] = useState<"updated" | "stars" | "name">("stars");
 
   useEffect(() => {
-    const fetchOnceOrTwice = async () => {
+    const fetchRepos = async () => {
       try {
         setLoading(true);
         setError(null);
-        const headers = { Accept: "application/vnd.github+json" } as RequestInit["headers"];
-
-        const res1 = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=${PER_PAGE}&page=1`, { headers });
-        if (!res1.ok) throw new Error(`GitHub API error: ${res1.status}`);
-        const data1: Repo[] = await res1.json();
-
-        let combined = data1;
-
-        const link = res1.headers.get("Link") || "";
-        const hasNext = /<([^>]+)>; rel="next"/i.test(link);
-        if (hasNext) {
-          const res2 = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=${PER_PAGE}&page=2`, { headers });
-          if (!res2.ok) throw new Error(`GitHub API error: ${res2.status}`);
-          const data2: Repo[] = await res2.json();
-          combined = [...data1, ...data2];
-        }
-
-        setRepos(combined);
+        const res = await fetch(`/repos.json`, { headers: { Accept: "application/json" } });
+        if (!res.ok) throw new Error(`Failed to load repos.json: ${res.status}`);
+        const data: Repo[] = await res.json();
+        setRepos(data);
       } catch (e) {
         const err = e as { message?: string };
         setError(err.message || "Failed to fetch repositories");
@@ -58,7 +43,7 @@ export default function RepoSection() {
       }
     };
 
-    fetchOnceOrTwice();
+    fetchRepos();
   }, []);
 
   const languages = useMemo(() => {
@@ -120,7 +105,7 @@ export default function RepoSection() {
         </select>
       </div>
 
-      <p className="text-sm text-[#6b7280] mb-4">{filteredSorted.length} repositories • API fetch ≤ 2</p>
+      <p className="text-sm text-[#6b7280] mb-4">{filteredSorted.length} repositories • Build-time snapshot</p>
 
       <div className="grid md:grid-cols-3 gap-6 md:gap-8">
         {filteredSorted.slice(0, visible).map((r) => (

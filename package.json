@@ -4,10 +4,11 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
+    "build": "node scripts/fetch-repos.mjs && astro build",
+    "preview": "wrangler dev",
     "astro": "astro",
-    "knip": "knip"
+    "knip": "knip",
+    "prebuild": "node scripts/fetch-repos.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^12.6.9",
