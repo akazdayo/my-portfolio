@@ -12,18 +12,18 @@ import "@/styles/global.css";
 ---
 
 <Layout
-	lang="ja"
-	title="あかず | Portfolio"
-	description="ポートフォリオサイトです"
+  lang="ja"
+  title="あかず | Portfolio"
+  description="ポートフォリオサイトです"
 >
-	<div class="min-h-screen bg-[#f7f3ee] text-[#2f3137] antialiased">
-		<Header />
-		<Hero />
-		<SelectedWork />
-		<RepoSection client:visible />
-		<AboutSection />
-		<TimelineSection />
-		<ContactSection />
-		<PageFooter />
-	</div>
+  <div class="min-h-screen bg-[#f7f3ee] text-[#2f3137] antialiased">
+    <Header />
+    <Hero />
+    <SelectedWork />
+    <RepoSection client:idle />
+    <AboutSection />
+    <TimelineSection />
+    <ContactSection />
+    <PageFooter />
+  </div>
 </Layout>
