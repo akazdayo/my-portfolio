@@ -3,7 +3,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Github, GitFork, History, Search, Star } from "lucide-react";
 
-const GITHUB_USERNAME = "akazdayo";
+const env = import.meta.env as Record<string, string | undefined>;
+const GITHUB_USERNAME = env.PUBLIC_GITHUB_USERNAME || env.GITHUB_USERNAME;
+const PROFILE_URL = GITHUB_USERNAME ? `https://github.com/${GITHUB_USERNAME}` : undefined;
 
 type Repo = {
   id: number;
@@ -20,7 +22,9 @@ type Repo = {
 };
 
 const getDisplayName = (repo: Repo) =>
-  repo.owner && repo.owner !== GITHUB_USERNAME ? `${repo.owner}/${repo.name}` : repo.name;
+  GITHUB_USERNAME && repo.owner && repo.owner !== GITHUB_USERNAME
+    ? `${repo.owner}/${repo.name}`
+    : repo.name;
 
 export default function RepoSection() {
   const [repos, setRepos] = useState<Repo[]>([]);
@@ -79,9 +83,11 @@ export default function RepoSection() {
     <section className="px-6 md:px-12 py-16 bg-white/60 border-y border-[#e7e1d7]">
       <div className="flex items-end justify-between gap-4 flex-wrap mb-6">
         <h3 className="text-2xl md:text-3xl font-semibold">All Repositories</h3>
-        <a href={`https://github.com/${GITHUB_USERNAME}`} target="_blank" className="text-sm text-[#b45309] inline-flex items-center gap-2" rel="noreferrer">
-          <Github className="h-4 w-4" /> View on GitHub
-        </a>
+        {PROFILE_URL && (
+          <a href={PROFILE_URL} target="_blank" className="text-sm text-[#b45309] inline-flex items-center gap-2" rel="noreferrer">
+            <Github className="h-4 w-4" /> View on GitHub
+          </a>
+        )}
       </div>
 
       <div className="grid md:grid-cols-4 gap-3 mb-6">

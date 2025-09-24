@@ -6,7 +6,10 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 
 await loadDotEnv();
 
-const GITHUB_USERNAME = process.env.GITHUB_USERNAME ?? 'akazdayo';
+const GITHUB_USERNAME = process.env.PUBLIC_GITHUB_USERNAME;
+if (!GITHUB_USERNAME) {
+  throw new Error('[fetch-repos] Missing GITHUB_USERNAME in environment');
+}
 const PER_PAGE = Number(process.env.GITHUB_REPOS_PER_PAGE ?? '100');
 const OUTPUT_FILE = process.env.GITHUB_REPOS_OUTPUT ?? 'repos.json';
 const EXTRA_REPOS = getExtraRepos();
