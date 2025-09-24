@@ -48,14 +48,34 @@ async function fetchAllRepos() {
   return all;
 }
 
+function pickRepoFields(repo) {
+  const selected = {
+    id: repo.id,
+    name: repo.name,
+    html_url: repo.html_url,
+    description: repo.description,
+    language: repo.language,
+    stargazers_count: repo.stargazers_count,
+    forks_count: repo.forks_count,
+    updated_at: repo.updated_at,
+  };
+
+  if (Array.isArray(repo.topics) && repo.topics.length > 0) {
+    selected.topics = repo.topics;
+  }
+
+  return selected;
+}
+
 async function main() {
   console.log(`[fetch-repos] Fetching repositories for ${GITHUB_USERNAME}…`);
   const repos = await fetchAllRepos();
+  const trimmed = repos.map(pickRepoFields);
   const outDir = resolve(__dirname, '../public');
   await mkdir(outDir, { recursive: true });
   const outPath = resolve(outDir, OUTPUT_FILE);
-  await writeFile(outPath, JSON.stringify(repos, null, 2), 'utf8');
-  console.log(`[fetch-repos] Saved ${repos.length} repositories to public/${OUTPUT_FILE}`);
+  await writeFile(outPath, JSON.stringify(trimmed, null, 2), 'utf8');
+  console.log(`[fetch-repos] Saved ${trimmed.length} repositories to public/${OUTPUT_FILE}`);
 }
 
 main().catch((err) => {
