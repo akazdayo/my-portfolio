@@ -5,6 +5,7 @@ export type Project = {
   description: string;
   tech: string[];
   links: { label: string; href: string; icon?: "github" }[];
+  image: string;
 };
 
 export type TimelineItem = {
@@ -19,36 +20,42 @@ export type TimelineItem = {
 export const projects: Project[] = [
   {
     id: 1,
-    title: "Project 1",
+    title: "PixelArt Converter",
     blurb:
-      "A brief description of the project goes here, explaining the problem solved and the technologies used.",
+      "",
     description:
-      "課題定義から実装・検証まで担当。アクセシビリティとパフォーマンスを両立しつつ、直感的な体験を重視しました。",
-    tech: ["Next.js", "TypeScript", "TailwindCSS", "Prisma"],
+      "Streamlitで構築された、画像をピクセルアートに変換するWebアプリケーション。累計7500人以上のユーザーに利用され、GitHubでスター30以上を獲得。",
+    tech: ["Python", "OpenCV", "Rust"],
     links: [
-      { label: "Website", href: "#" },
-      { label: "GitHub", href: "#", icon: "github" },
+      { label: "Website", href: "https://pixelart.streamlit.app/" },
+      { label: "GitHub", href: "https://github.com/akazdayo/pixelart", icon: "github" },
+      { label: "発表内容", href: "https://www.canva.com/design/DAGi5IeKSh4/PbNgpTgd3_HEsGT5VjxiEQ/edit" }
     ],
+    image: "/images/pixelart.webp"
   },
   {
     id: 2,
-    title: "Project 2",
-    blurb:
-      "A brief description of the project goes here, explaining the problem solved and the technologies used.",
+    title: "Auto Yukkuri",
+    blurb: "",
     description:
-      "スケーラブルなAPIとSSRを設計し、初期表示を高速化。CI/CD整備により開発体験も改善。",
-    tech: ["Remix", "PostgreSQL", "Vercel", "Cloudflare"],
-    links: [{ label: "Case Study", href: "#" }],
+      "あなたが生声で実況した動画から自動でYMM4プロジェクト(ゆっくり実況)を作成します。",
+    tech: ["Python", "Whisper", "Flet", "話者認識"],
+    links: [{ label: "GitHub", href: "https://github.com/akazdayo/AutoYukkuri/tree/main", icon: "github" }],
+    image: "/images/autoyukkuri.webp",
   },
   {
     id: 3,
-    title: "Project 3",
+    title: "aikyo",
     blurb:
-      "A brief description of the project goes here, explaining the problem solved and the technologies used.",
+      "",
     description:
-      "フロントの情報設計を見直し、変換率を改善。計測イベントを整理して意思決定を支援。",
-    tech: ["React", "Zustand", "Vitest", "Analytics"],
-    links: [{ label: "Live Demo", href: "#" }],
+      "分散型P2P Network環境で相互に対話可能な自律型AIコンパニオンを構築するためのフレームワークです。",
+    tech: ["TypeScript", "Rust", "Mastra", "libp2p", "LLM"],
+    links: [
+      { label: "GitHub", href: "https://github.com/marukun712/aikyo", icon: "github" },
+      { label: "Docs", href: "https://aikyo.vercel.app/" }
+    ],
+    image: "/images/aikyo.webp",
   },
 ];
 
@@ -96,7 +103,7 @@ export const timeline: TimelineItem[] = [
     highlights: ["日テレ賞"],
   },
   {
-    period: "2024",
+    period: "2025",
     title: "Coyote AI Competition",
     org: "名古屋大学",
     description: "名古屋大学非公認サークルjack主催のCoyote AI Competitionで準優勝。AIの社会実装をテーマに企画・開発。",
