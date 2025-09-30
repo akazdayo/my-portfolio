@@ -11,13 +11,19 @@ import cloudflare from '@astrojs/cloudflare';
 export default defineConfig({
   integrations: [react()],
 
-  vite: {
-    plugins: [tailwindcss()]
-  },
-
   adapter: cloudflare(),
 
   build: {
     inlineStylesheets: 'always'
+  },
+
+  compressHTML: true,
+  prefetch: true,
+
+  vite: {
+    plugins: [tailwindcss()],
+    build: {
+      assetsInlineLimit: 4096
+    }
   }
 });

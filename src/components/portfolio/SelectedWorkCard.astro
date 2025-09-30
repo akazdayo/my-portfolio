@@ -1,5 +1,6 @@
 ---
 import type { Project } from "@/data/portfolio";
+import { Image } from "astro:assets";
 
 interface Props {
   project: Project;
@@ -14,10 +15,14 @@ const { project } = Astro.props as Props;
   <div
     class="h-36 rounded-t-2xl bg-gradient-to-br from-[#fff7ed] via-white to-[#fef3c7] border-b border-[#fae8c8]"
   >
-    <img
+    <Image
       class="h-full w-full object-cover rounded-t-2xl"
       src={project.image}
       alt={project.title}
+      loading="lazy"
+      decoding="async"
+      width="400"
+      height="144"
     />
   </div>
   <div class="p-6">
