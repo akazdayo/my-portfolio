@@ -70,7 +70,7 @@ export const timeline: TimelineItem[] = [
     highlights: [],
   },
   {
-    period: "2025 – 2028",
+    period: "2025 – PRESENT",
     title: "N高等学校",
     org: "在学",
     description: "",
@@ -86,21 +86,21 @@ export const timeline: TimelineItem[] = [
   },
   {
     period: "2025",
-    title: "Hack with AI",
-    org: "Hackathon",
-    description:
-      "生成AIを活用したプロダクトで準優勝。",
-    tags: ["LLM", "Product Design"],
-    highlights: ["準優勝"],
-  },
-  {
-    period: "2025",
     title: "Hack 1 グランプリ",
     org: "Hackathon",
     description:
       "Hack 1 グランプリで日テレ賞を受賞。",
     tags: ["Hackathon"],
     highlights: ["日テレ賞"],
+  },
+  {
+    period: "2025",
+    title: "Hack with AI",
+    org: "Hackathon",
+    description:
+      "生成AIを活用したプロダクトで準優勝。",
+    tags: ["LLM", "Product Design"],
+    highlights: ["準優勝"],
   },
   {
     period: "2025",
