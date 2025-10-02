@@ -4,6 +4,12 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+catalogs:
+  default:
+    wrangler:
+      specifier: 4.38.0
+      version: 4.38.0
+
 importers:
 
   .:
@@ -79,7 +85,20 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
       wrangler:
-        specifier: ^4.38.0
+        specifier: 'catalog:'
+        version: 4.38.0(@cloudflare/workers-types@4.20250922.0)
+
+  packages/repos-fetcher:
+    dependencies:
+      hono:
+        specifier: ^4.9.9
+        version: 4.9.9
+    devDependencies:
+      '@types/node':
+        specifier: ^24.5.2
+        version: 24.5.2
+      wrangler:
+        specifier: 'catalog:'
         version: 4.38.0(@cloudflare/workers-types@4.20250922.0)
 
 packages:
@@ -1742,6 +1761,10 @@ packages:
 
   hastscript@9.0.1:
     resolution: {integrity: sha512-g7df9rMFX/SPi34tyGCyUBREQoKkapwdY/T04Qn9TDWfHhAYt4/I0gMVirzK5wEzeUqIjEB+LXC/ypb7Aqno5w==}
+
+  hono@4.9.9:
+    resolution: {integrity: sha512-Hxw4wT6zjJGZJdkJzAx9PyBdf7ZpxaTSA0NfxqjLghwMrLBX8p33hJBzoETRakF3UJu6OdNQBZAlNSkGqKFukw==}
+    engines: {node: '>=16.9.0'}
 
   html-escaper@3.0.3:
     resolution: {integrity: sha512-RuMffC89BOWQoY0WKGpIhn5gX3iI54O6nRA0yC124NYVtzjmFWBIiFd8M0x+ZdX0P9R4lADg1mgP8C7PxGOWuQ==}
@@ -4302,6 +4325,8 @@ snapshots:
       hast-util-parse-selector: 4.0.0
       property-information: 7.1.0
       space-separated-tokens: 2.0.2
+
+  hono@4.9.9: {}
 
   html-escaper@3.0.3: {}
 
