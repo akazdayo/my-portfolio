@@ -1,9 +1,11 @@
 {
   "plugins": [
+    "prettier-plugin-svelte",
     "prettier-plugin-astro",
     "prettier-plugin-tailwindcss",
     "@prettier/plugin-oxc"
   ],
+  "tabWidth": 2,
   "overrides": [
     {
       "files": "*.astro",
@@ -23,6 +25,12 @@
       "options": {
         "plugins": ["@prettier/plugin-oxc"],
         "parser": "oxc-ts"
+      }
+    },
+    {
+      "files": "*.svelte",
+      "options": {
+        "parser": "svelte"
       }
     }
   ]
