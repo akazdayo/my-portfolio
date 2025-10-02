@@ -9,7 +9,7 @@ export class GitHubClient {
   constructor(
     private readonly username: string,
     private readonly perPage: number,
-  ) { }
+  ) {}
 
   async fetchUserRepos(): Promise<GitHubRepo[]> {
     const baseUrl = `${API_BASE_URL}/users/${this.username}/repos?sort=updated&per_page=${this.perPage}`;

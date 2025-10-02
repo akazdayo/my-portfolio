@@ -36,7 +36,6 @@ function pickRepoFields(repo: GitHubRepo): TrimmedRepo {
   return selected;
 }
 
-
 function mergeRepos(
   baseRepos: GitHubRepo[],
   extraRepos: GitHubRepo[],
