@@ -79,8 +79,8 @@ async function main(): Promise<void> {
   const client = new GitHubClient(GITHUB_USERNAME, PER_PAGE);
 
   const [repos, extra] = await Promise.all([
-    client.fetchAllUserRepos(),
-    client.fetchMultipleRepos(EXTRA_REPOS),
+    client.fetchUserRepos(),
+    client.fetchExtraRepos(EXTRA_REPOS),
   ]);
 
   const merged = mergeRepos(repos, extra);
