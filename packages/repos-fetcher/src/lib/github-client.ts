@@ -1,4 +1,4 @@
-import type { GitHubRepo, FetchPageResult } from "./types.js";
+import type { GitHubRepo } from "./types.js";
 
 const API_BASE_URL = "https://api.github.com";
 const HEADERS = {
