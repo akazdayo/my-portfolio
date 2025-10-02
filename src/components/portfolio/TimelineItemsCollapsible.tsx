@@ -19,15 +19,15 @@ export default function TimelineItemsCollapsible({ items }: Props) {
             <span className="absolute -left-3 flex h-6 w-6 items-center justify-center rounded-full bg-[#ffedd5] ring-8 ring-[#f7f3ee]">
               <span className="h-2.5 w-2.5 rounded-full bg-[#d97706]" />
             </span>
-            <div className="flex flex-wrap items-center gap-2 mb-1">
-              <time className="text-xs uppercase tracking-wide text-[#a27e48]">
+            <div className="mb-1 flex flex-wrap items-center gap-2">
+              <time className="text-xs tracking-wide text-[#a27e48] uppercase">
                 {item.period}
               </time>
             </div>
             <h4 className="text-lg font-semibold">
               {item.title} <span className="text-[#6b7280]">— {item.org}</span>
             </h4>
-            <p className="text-[#4b5563] mt-1">{item.description}</p>
+            <p className="mt-1 text-[#4b5563]">{item.description}</p>
 
             {item.highlights && item.highlights.length > 0 && (
               <ul className="mt-2 list-disc pl-5 text-[#4b5563]">
@@ -40,7 +40,7 @@ export default function TimelineItemsCollapsible({ items }: Props) {
             )}
 
             {item.tags && item.tags.length > 0 && (
-              <div className="flex flex-wrap gap-2 mt-3">
+              <div className="mt-3 flex flex-wrap gap-2">
                 {item.tags.map((t, i) => (
                   <span
                     key={i}
@@ -58,7 +58,7 @@ export default function TimelineItemsCollapsible({ items }: Props) {
       <div className="mt-8 flex items-center justify-center">
         <Button
           onClick={() => setIsExpanded(!isExpanded)}
-          className="rounded-full bg-[#d97706] hover:bg-[#b45309] text-white px-6"
+          className="rounded-full bg-[#d97706] px-6 text-white hover:bg-[#b45309]"
         >
           {isExpanded ? "閉じる" : "もっと見る"}
         </Button>

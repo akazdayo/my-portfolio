@@ -21,17 +21,23 @@ export const projects: Project[] = [
   {
     id: 1,
     title: "PixelArt Converter",
-    blurb:
-      "",
+    blurb: "",
     description:
       "Streamlitで構築された、画像をピクセルアートに変換するWebアプリケーション。累計7500人以上のユーザーに利用され、GitHubでスター30以上を獲得。",
     tech: ["Python", "OpenCV", "Rust"],
     links: [
       { label: "Website", href: "https://pixelart.streamlit.app/" },
-      { label: "GitHub", href: "https://github.com/akazdayo/pixelart", icon: "github" },
-      { label: "発表内容", href: "https://www.canva.com/design/DAGi5IeKSh4/PbNgpTgd3_HEsGT5VjxiEQ/edit" }
+      {
+        label: "GitHub",
+        href: "https://github.com/akazdayo/pixelart",
+        icon: "github",
+      },
+      {
+        label: "発表内容",
+        href: "https://www.canva.com/design/DAGi5IeKSh4/PbNgpTgd3_HEsGT5VjxiEQ/edit",
+      },
     ],
-    image: "/images/pixelart.webp"
+    image: "/images/pixelart.webp",
   },
   {
     id: 2,
@@ -40,20 +46,29 @@ export const projects: Project[] = [
     description:
       "あなたが生声で実況した動画から自動でYMM4プロジェクト(ゆっくり実況)を作成します。",
     tech: ["Python", "Whisper", "Flet", "話者認識"],
-    links: [{ label: "GitHub", href: "https://github.com/akazdayo/AutoYukkuri/tree/main", icon: "github" }],
+    links: [
+      {
+        label: "GitHub",
+        href: "https://github.com/akazdayo/AutoYukkuri/tree/main",
+        icon: "github",
+      },
+    ],
     image: "/images/autoyukkuri.webp",
   },
   {
     id: 3,
     title: "aikyo",
-    blurb:
-      "",
+    blurb: "",
     description:
       "分散型P2P Network環境で相互に対話可能な自律型AIコンパニオンを構築するためのフレームワークです。",
     tech: ["TypeScript", "Rust", "Mastra", "libp2p", "LLM"],
     links: [
-      { label: "GitHub", href: "https://github.com/marukun712/aikyo", icon: "github" },
-      { label: "Docs", href: "https://aikyo.vercel.app/" }
+      {
+        label: "GitHub",
+        href: "https://github.com/marukun712/aikyo",
+        icon: "github",
+      },
+      { label: "Docs", href: "https://aikyo.vercel.app/" },
     ],
     image: "/images/aikyo.webp",
   },
@@ -77,10 +92,11 @@ export const timeline: TimelineItem[] = [
     tags: [],
   },
   {
-    period: "15 February 2025", 
+    period: "15 February 2025",
     title: "Open Hack U 2025 Nagoya",
     org: "Hackathon",
-    description: "最優秀賞、HappyHacking賞受賞。LLMを用いた物理問題可視化Webアプリを開発。",
+    description:
+      "最優秀賞、HappyHacking賞受賞。LLMを用いた物理問題可視化Webアプリを開発。",
     tags: ["Next.js", "Python", "FastAPI", "LLM"],
     highlights: ["最優秀賞", "HappyHacking賞"],
   },
@@ -88,8 +104,7 @@ export const timeline: TimelineItem[] = [
     period: "2025",
     title: "Hack 1 グランプリ",
     org: "Hackathon",
-    description:
-      "Hack 1 グランプリで日テレ賞を受賞。",
+    description: "Hack 1 グランプリで日テレ賞を受賞。",
     tags: ["Hackathon"],
     highlights: ["日テレ賞"],
   },
@@ -97,8 +112,7 @@ export const timeline: TimelineItem[] = [
     period: "2025",
     title: "Hack with AI",
     org: "Hackathon",
-    description:
-      "生成AIを活用したプロダクトで準優勝。",
+    description: "生成AIを活用したプロダクトで準優勝。",
     tags: ["LLM", "Product Design"],
     highlights: ["準優勝"],
   },
@@ -106,7 +120,8 @@ export const timeline: TimelineItem[] = [
     period: "2025",
     title: "Coyote AI Competition",
     org: "名古屋大学",
-    description: "名古屋大学非公認サークルjack主催のCoyote AI Competitionで準優勝。AIの社会実装をテーマに企画・開発。",
+    description:
+      "名古屋大学非公認サークルjack主催のCoyote AI Competitionで準優勝。AIの社会実装をテーマに企画・開発。",
     tags: ["AI", "Hackathon"],
     highlights: ["準優勝"],
   },
@@ -114,7 +129,8 @@ export const timeline: TimelineItem[] = [
     period: "2023",
     title: "アプリ甲子園",
     org: "23年度 1次選考通過",
-    description: "アプリ甲子園23年度で一次選考を突破し、プロダクトの完成度を評価された。",
+    description:
+      "アプリ甲子園23年度で一次選考を突破し、プロダクトの完成度を評価された。",
     tags: ["Web", "Contest", "Image Processing"],
     highlights: ["23年度 1次選考通過"],
   },
@@ -122,8 +138,7 @@ export const timeline: TimelineItem[] = [
     period: "2022 – 2025",
     title: "N中等部",
     org: "卒業",
-    description:
-      "オンラインでプログラミングを沢山学びました。",
+    description: "オンラインでプログラミングを沢山学びました。",
     tags: [],
     highlights: [],
   },

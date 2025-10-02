@@ -10,13 +10,13 @@ const { project } = Astro.props as Props;
 ---
 
 <article
-  class="bg-white/80 backdrop-blur border border-[#e7e1d7] rounded-2xl shadow-sm hover:shadow transition-shadow"
+  class="rounded-2xl border border-[#e7e1d7] bg-white/80 shadow-sm backdrop-blur transition-shadow hover:shadow"
 >
   <div
-    class="h-36 rounded-t-2xl bg-gradient-to-br from-[#fff7ed] via-white to-[#fef3c7] border-b border-[#fae8c8]"
+    class="h-36 rounded-t-2xl border-b border-[#fae8c8] bg-gradient-to-br from-[#fff7ed] via-white to-[#fef3c7]"
   >
     <Image
-      class="h-full w-full object-cover rounded-t-2xl"
+      class="h-full w-full rounded-t-2xl object-cover"
       src={project.image}
       alt={project.title}
       loading="lazy"
@@ -26,11 +26,11 @@ const { project } = Astro.props as Props;
     />
   </div>
   <div class="p-6">
-    <h4 class="text-lg font-semibold mb-1 text-[#2f3137]">{project.title}</h4>
-    <p class="text-[#6b7280] text-sm mb-4">{project.blurb}</p>
-    <p class="text-[#4b5563] leading-relaxed mb-5">{project.description}</p>
+    <h4 class="mb-1 text-lg font-semibold text-[#2f3137]">{project.title}</h4>
+    <p class="mb-4 text-sm text-[#6b7280]">{project.blurb}</p>
+    <p class="mb-5 leading-relaxed text-[#4b5563]">{project.description}</p>
 
-    <div class="flex flex-wrap gap-2 mb-5">
+    <div class="mb-5 flex flex-wrap gap-2">
       {
         project.tech.map((tech) => (
           <span class="inline-flex items-center gap-2 rounded-full border border-[#fae8c8] bg-[#fffbeb] px-3 py-1 text-sm text-[#a16207]">

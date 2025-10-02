@@ -4,33 +4,33 @@ import { ArrowRight, Mail } from "@lucide/astro";
 ---
 
 <section
-    class="flex flex-col items-center justify-center text-center py-24 md:py-36 px-6"
+  class="flex flex-col items-center justify-center px-6 py-24 text-center md:py-36"
 >
-    <span class="text-sm tracking-wide text-[#a27e48] mb-5">
-        human‑centered software
-    </span>
+  <span class="mb-5 text-sm tracking-wide text-[#a27e48]">
+    human‑centered software
+  </span>
 
-    <h2
-        class="text-5xl md:text-6xl font-semibold leading-tight mb-5 text-[#2f3137]"
+  <h2
+    class="mb-5 text-5xl leading-tight font-semibold text-[#2f3137] md:text-6xl"
+  >
+    思慮深く、丁寧に作る。
+  </h2>
+  <p class="mb-8 max-w-2xl text-base text-[#6b7280] md:text-lg">
+    フルスタックとして、モダンなWeb技術で人に寄り添うプロダクトを設計・実装します。
+  </p>
+  <div class="flex gap-3">
+    <Button
+      size="lg"
+      className="rounded-full bg-[#d97706] px-6 text-white hover:bg-[#b45309]"
     >
-        思慮深く、丁寧に作る。
-    </h2>
-    <p class="text-base md:text-lg text-[#6b7280] max-w-2xl mb-8">
-        フルスタックとして、モダンなWeb技術で人に寄り添うプロダクトを設計・実装します。
-    </p>
-    <div class="flex gap-3">
-        <Button
-            size="lg"
-            className="rounded-full bg-[#d97706] hover:bg-[#b45309] text-white px-6"
-        >
-            View Work <ArrowRight class="ml-2 h-4 w-4" />
-        </Button>
-        <Button
-            size="lg"
-            variant="outline"
-            className="rounded-full border-[#e7e1d7] text-[#2f3137] bg-white/60 hover:bg-white"
-        >
-            Contact <Mail class="ml-2 h-4 w-4" />
-        </Button>
-    </div>
+      View Work <ArrowRight class="ml-2 h-4 w-4" />
+    </Button>
+    <Button
+      size="lg"
+      variant="outline"
+      className="rounded-full border-[#e7e1d7] bg-white/60 text-[#2f3137] hover:bg-white"
+    >
+      Contact <Mail class="ml-2 h-4 w-4" />
+    </Button>
+  </div>
 </section>

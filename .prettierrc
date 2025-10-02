@@ -1,0 +1,29 @@
+{
+  "plugins": [
+    "prettier-plugin-astro",
+    "prettier-plugin-tailwindcss",
+    "@prettier/plugin-oxc"
+  ],
+  "overrides": [
+    {
+      "files": "*.astro",
+      "options": {
+        "parser": "astro"
+      }
+    },
+    {
+      "files": "**/*.{js,mjs,cjs,jsx}",
+      "options": {
+        "plugins": ["@prettier/plugin-oxc"],
+        "parser": "oxc"
+      }
+    },
+    {
+      "files": "**/*.{ts,mts,cts,tsx}",
+      "options": {
+        "plugins": ["@prettier/plugin-oxc"],
+        "parser": "oxc-ts"
+      }
+    }
+  ]
+}

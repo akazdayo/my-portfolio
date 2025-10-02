@@ -5,7 +5,9 @@ import { Github, GitFork, History, Search, Star } from "lucide-react";
 
 const env = import.meta.env as Record<string, string | undefined>;
 const GITHUB_USERNAME = env.PUBLIC_GITHUB_USERNAME || env.GITHUB_USERNAME;
-const PROFILE_URL = GITHUB_USERNAME ? `https://github.com/${GITHUB_USERNAME}` : undefined;
+const PROFILE_URL = GITHUB_USERNAME
+  ? `https://github.com/${GITHUB_USERNAME}`
+  : undefined;
 
 type Repo = {
   id: number;
@@ -40,8 +42,11 @@ export default function RepoSection() {
       try {
         setLoading(true);
         setError(null);
-        const res = await fetch(`/repos.json`, { headers: { Accept: "application/json" } });
-        if (!res.ok) throw new Error(`Failed to load repos.json: ${res.status}`);
+        const res = await fetch(`/repos.json`, {
+          headers: { Accept: "application/json" },
+        });
+        if (!res.ok)
+          throw new Error(`Failed to load repos.json: ${res.status}`);
         const data: Repo[] = await res.json();
         setRepos(data);
       } catch (e) {
@@ -66,42 +71,55 @@ export default function RepoSection() {
       .filter((r) => (lang === "All" ? true : r.language === lang))
       .filter((r) => {
         if (!q) return true;
-        const target = `${getDisplayName(r)} ${r.full_name || ""} ${r.description || ""} ${(r.topics || []).join(" ")}`.toLowerCase();
+        const target =
+          `${getDisplayName(r)} ${r.full_name || ""} ${r.description || ""} ${(r.topics || []).join(" ")}`.toLowerCase();
         return target.includes(q.toLowerCase());
       })
       .sort((a, b) => {
-        if (sort === "updated") return +new Date(b.updated_at) - +new Date(a.updated_at);
-        if (sort === "stars") return (b.stargazers_count || 0) - (a.stargazers_count || 0);
+        if (sort === "updated")
+          return +new Date(b.updated_at) - +new Date(a.updated_at);
+        if (sort === "stars")
+          return (b.stargazers_count || 0) - (a.stargazers_count || 0);
         return getDisplayName(a).localeCompare(getDisplayName(b));
       });
   }, [repos, lang, q, sort]);
 
   const [visible, setVisible] = useState(3);
-  const showMore = () => setVisible((v) => Math.min(v + 9, filteredSorted.length));
+  const showMore = () =>
+    setVisible((v) => Math.min(v + 9, filteredSorted.length));
 
   return (
-    <section className="px-6 md:px-12 py-16 bg-white/60 border-y border-[#e7e1d7]">
-      <div className="flex items-end justify-between gap-4 flex-wrap mb-6">
-        <h3 className="text-2xl md:text-3xl font-semibold">All Repositories</h3>
+    <section className="border-y border-[#e7e1d7] bg-white/60 px-6 py-16 md:px-12">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <h3 className="text-2xl font-semibold md:text-3xl">All Repositories</h3>
         {PROFILE_URL && (
-          <a href={PROFILE_URL} target="_blank" className="text-sm text-[#b45309] inline-flex items-center gap-2" rel="noreferrer">
+          <a
+            href={PROFILE_URL}
+            target="_blank"
+            className="inline-flex items-center gap-2 text-sm text-[#b45309]"
+            rel="noreferrer"
+          >
             <Github className="h-4 w-4" /> View on GitHub
           </a>
         )}
       </div>
 
-      <div className="grid md:grid-cols-4 gap-3 mb-6">
+      <div className="mb-6 grid gap-3 md:grid-cols-4">
         <label className="col-span-2 flex items-center gap-2 rounded-full border border-[#e7e1d7] bg-white px-4 py-2">
           <Search className="h-4 w-4 text-[#6b7280]" />
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search name, desc, topics"
-            className="w-full bg-transparent outline-none text-sm"
+            className="w-full bg-transparent text-sm outline-none"
           />
         </label>
 
-        <select value={lang} onChange={(e) => setLang(e.target.value)} className="rounded-full border border-[#e7e1d7] bg-white px-4 py-2 text-sm">
+        <select
+          value={lang}
+          onChange={(e) => setLang(e.target.value)}
+          className="rounded-full border border-[#e7e1d7] bg-white px-4 py-2 text-sm"
+        >
           {languages.map((l) => (
             <option key={l} value={l}>
               {l}
@@ -109,46 +127,64 @@ export default function RepoSection() {
           ))}
         </select>
 
-        <select value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} className="rounded-full border border-[#e7e1d7] bg-white px-4 py-2 text-sm">
+        <select
+          value={sort}
+          onChange={(e) => setSort(e.target.value as typeof sort)}
+          className="rounded-full border border-[#e7e1d7] bg-white px-4 py-2 text-sm"
+        >
           <option value="updated">Sort: Updated</option>
           <option value="stars">Sort: Stars</option>
           <option value="name">Sort: Name</option>
         </select>
       </div>
 
-      <p className="text-sm text-[#6b7280] mb-4">{filteredSorted.length} repositories • Build-time snapshot</p>
+      <p className="mb-4 text-sm text-[#6b7280]">
+        {filteredSorted.length} repositories • Build-time snapshot
+      </p>
 
-      <div className="grid md:grid-cols-3 gap-6 md:gap-8">
+      <div className="grid gap-6 md:grid-cols-3 md:gap-8">
         {filteredSorted.slice(0, visible).map((r) => {
           const displayName = getDisplayName(r);
 
           return (
-            <a key={r.id} href={r.html_url} target="_blank" className="block" rel="noreferrer">
-              <Card className="bg-white/80 backdrop-blur border-[#e7e1d7] rounded-2xl shadow-sm hover:shadow transition-shadow">
+            <a
+              key={r.id}
+              href={r.html_url}
+              target="_blank"
+              className="block"
+              rel="noreferrer"
+            >
+              <Card className="rounded-2xl border-[#e7e1d7] bg-white/80 shadow-sm backdrop-blur transition-shadow hover:shadow">
                 <CardContent className="p-6">
                   <div className="mb-3 flex items-center justify-between">
-                    <h4 className="text-base md:text-lg font-semibold truncate mr-2">{displayName}</h4>
-                  {r.language && (
-                    <span className="text-xs rounded-full border border-[#fae8c8] bg-[#fffbeb] px-2 py-1 text-[#a16207]">{r.language}</span>
-                  )}
-                </div>
-                <p className="text-[#6b7280] text-sm line-clamp-2 min-h-[2.5rem]">{r.description || "No description"}</p>
+                    <h4 className="mr-2 truncate text-base font-semibold md:text-lg">
+                      {displayName}
+                    </h4>
+                    {r.language && (
+                      <span className="rounded-full border border-[#fae8c8] bg-[#fffbeb] px-2 py-1 text-xs text-[#a16207]">
+                        {r.language}
+                      </span>
+                    )}
+                  </div>
+                  <p className="line-clamp-2 min-h-[2.5rem] text-sm text-[#6b7280]">
+                    {r.description || "No description"}
+                  </p>
 
-                <div className="mt-4 flex items-center gap-4 text-sm text-[#6b7280]">
-                  <span className="inline-flex items-center gap-1">
-                    <Star className="h-4 w-4" />
-                    {r.stargazers_count}
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <GitFork className="h-4 w-4" />
-                    {r.forks_count}
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <History className="h-4 w-4" />
-                    {new Date(r.updated_at).toLocaleDateString()}
-                  </span>
-                </div>
-              </CardContent>
+                  <div className="mt-4 flex items-center gap-4 text-sm text-[#6b7280]">
+                    <span className="inline-flex items-center gap-1">
+                      <Star className="h-4 w-4" />
+                      {r.stargazers_count}
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <GitFork className="h-4 w-4" />
+                      {r.forks_count}
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <History className="h-4 w-4" />
+                      {new Date(r.updated_at).toLocaleDateString()}
+                    </span>
+                  </div>
+                </CardContent>
               </Card>
             </a>
           );
@@ -157,13 +193,18 @@ export default function RepoSection() {
 
       {visible < filteredSorted.length && (
         <div className="mt-8 flex items-center justify-center">
-          <Button onClick={showMore} className="rounded-full bg-[#d97706] hover:bg-[#b45309] text-white px-6">
+          <Button
+            onClick={showMore}
+            className="rounded-full bg-[#d97706] px-6 text-white hover:bg-[#b45309]"
+          >
             Show more
           </Button>
         </div>
       )}
 
-      {loading && <p className="mt-6 text-sm text-[#6b7280]">Loading repositories…</p>}
+      {loading && (
+        <p className="mt-6 text-sm text-[#6b7280]">Loading repositories…</p>
+      )}
       {error && <p className="mt-4 text-sm text-red-600">{error}</p>}
     </section>
   );
