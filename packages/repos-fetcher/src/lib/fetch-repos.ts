@@ -73,7 +73,7 @@ async function saveRepos(repos: TrimmedRepo[]): Promise<void> {
   );
 }
 
-async function main(): Promise<void> {
+export async function main(): Promise<void> {
   console.log(`[fetch-repos] Fetching repositories for ${GITHUB_USERNAME}…`);
 
   const client = new GitHubClient(GITHUB_USERNAME, PER_PAGE);
@@ -88,8 +88,3 @@ async function main(): Promise<void> {
 
   await saveRepos(trimmed);
 }
-
-main().catch((err) => {
-  console.error("[fetch-repos] Failed:", err);
-  process.exitCode = 1;
-});
