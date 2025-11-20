@@ -77,7 +77,7 @@ export const timeline: TimelineItem[] = [
     tags: [],
   },
   {
-    period: "15 February 2025", 
+    period: "15 February 2025",
     title: "Open Hack U 2025 Nagoya",
     org: "Hackathon",
     description: "最優秀賞、HappyHacking賞受賞。LLMを用いた物理問題可視化Webアプリを開発。",
@@ -127,4 +127,22 @@ export const timeline: TimelineItem[] = [
     tags: [],
     highlights: [],
   },
+];
+
+export const snsAccounts = [
+  {
+    platform: "Twitter",
+    url: "https://twitter.com/akazdango",
+    icon: "twitter",
+  },
+  {
+    platform: "GitHub",
+    url: "https://github.com/akazdayo",
+    icon: "github",
+  },
+  {
+    platform: "Nostr",
+    url: "https://nostter.app/odango.app",
+    icon: "nostr",
+  }
 ];
