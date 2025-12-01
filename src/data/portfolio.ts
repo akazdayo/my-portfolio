@@ -61,6 +61,15 @@ export const projects: Project[] = [
 
 export const timeline: TimelineItem[] = [
   {
+    period: "30 November 2025",
+    title: "未踏ジュニア スーパークリエータ認定",
+    org: "Mitou Junior.",
+    description:
+      "未踏ジュニア2025年度でスーパークリエータに認定されました。",
+    tags: ["TypeScript", "Rust", "libp2p", "LLM"],
+    highlights: ["スーパークリエータ"],
+  },
+  {
     period: "2025 – Present",
     title: "未踏ジュニア 25年度採択",
     org: "Mitou Junior.",
