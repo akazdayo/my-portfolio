@@ -94,13 +94,39 @@ export const timeline: TimelineItem[] = [
     highlights: ["最優秀賞", "HappyHacking賞"],
   },
   {
-    period: "2025",
+    period: "June 2025",
     title: "Hack 1 グランプリ",
     org: "Hackathon",
     description:
       "Hack 1 グランプリで日テレ賞を受賞。",
     tags: ["Hackathon"],
     highlights: ["日テレ賞"],
+  },
+  {
+    period: "June 2025",
+    title: "Coyote AI Competition",
+    org: "名古屋大学",
+    description: "名古屋大学非公認サークルjack主催のCoyote AI Competitionで準優勝。AIの社会実装をテーマに企画・開発。",
+    tags: ["AI", "Hackathon"],
+    highlights: ["準優勝"],
+  },
+  {
+    period: "March 2025",
+    title: "Garage Challenge 5th",
+    org: "Hackathon",
+    description:
+      "Garage Challenge 5thに参加。",
+    tags: ["Hackathon"],
+    highlights: [],
+  },
+  {
+    period: "January - March 2025",
+    title: "Startup Dragongate 2025",
+    org: "Hackathon",
+    description:
+      "Startup Dragongate 2025に参加。",
+    tags: ["Hackathon", "Startup"],
+    highlights: [],
   },
   {
     period: "2025",
@@ -112,12 +138,13 @@ export const timeline: TimelineItem[] = [
     highlights: ["準優勝"],
   },
   {
-    period: "2025",
-    title: "Coyote AI Competition",
-    org: "名古屋大学",
-    description: "名古屋大学非公認サークルjack主催のCoyote AI Competitionで準優勝。AIの社会実装をテーマに企画・開発。",
-    tags: ["AI", "Hackathon"],
-    highlights: ["準優勝"],
+    period: "December 2024",
+    title: "Hack the Nagoya",
+    org: "Hackathon",
+    description:
+      "Hack the Nagoyaに参加。",
+    tags: ["Hackathon"],
+    highlights: [],
   },
   {
     period: "2023",
