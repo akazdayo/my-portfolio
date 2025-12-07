@@ -76,6 +76,14 @@ export const projects: Project[] = [
 
 export const timeline: TimelineItem[] = [
   {
+    period: "7 December 2025",
+    title: "技育博2025 Vol. 5",
+    org: "サポーターズ",
+    description: "作品「MRSTUDY」で株式会社サイバーエージェント賞、ウイングアーク1st株式会社賞を受賞。",
+    tags: ["Contest", "MRSTUDY"],
+    highlights: ["株式会社サイバーエージェント賞", "ウイングアーク1st株式会社賞"],
+  },
+  {
     period: "30 November 2025",
     title: "未踏ジュニア スーパークリエータ認定",
     org: "Mitou Junior.",
