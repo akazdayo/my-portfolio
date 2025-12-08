@@ -109,6 +109,23 @@ export const timeline: TimelineItem[] = [
     highlights: ["準優勝"],
   },
   {
+    period: "May 2025",
+    title: "未踏ジュニア 25年度採択",
+    org: "Mitou Junior.",
+    description:
+      "独立したLLMエージェントを複数体連携させ、会話することができるバックエンドフレームワークの開発。",
+    tags: ["TypeScript", "Rust", "libp2p", "LLM"],
+    highlights: [],
+  },
+  {
+    period: "May 2025",
+    title: "Hack with AI",
+    org: "Hackathon",
+    description: "生成AIを活用したプロダクトで準優勝。",
+    tags: ["LLM", "Product Design"],
+    highlights: ["準優勝"],
+  },
+  {
     period: "March 2025",
     title: "Garage Challenge 5th",
     org: "Hackathon",
@@ -134,28 +151,11 @@ export const timeline: TimelineItem[] = [
     highlights: [],
   },
   {
-    period: "2025 – Present",
-    title: "未踏ジュニア 25年度採択",
-    org: "Mitou Junior.",
-    description:
-      "独立したLLMエージェントを複数体連携させ、会話することができるバックエンドフレームワークの開発。",
-    tags: ["TypeScript", "Rust", "libp2p", "LLM"],
-    highlights: [],
-  },
-  {
     period: "2025 – PRESENT",
     title: "N高等学校",
     org: "在学",
     description: "",
     tags: [],
-  },
-  {
-    period: "2025",
-    title: "Hack with AI",
-    org: "Hackathon",
-    description: "生成AIを活用したプロダクトで準優勝。",
-    tags: ["LLM", "Product Design"],
-    highlights: ["準優勝"],
   },
   {
     period: "December 2024",
