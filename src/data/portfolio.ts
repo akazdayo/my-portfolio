@@ -92,31 +92,6 @@ export const timeline: TimelineItem[] = [
     highlights: ["スーパークリエータ"],
   },
   {
-    period: "2025 – Present",
-    title: "未踏ジュニア 25年度採択",
-    org: "Mitou Junior.",
-    description:
-      "独立したLLMエージェントを複数体連携させ、会話することができるバックエンドフレームワークの開発。",
-    tags: ["TypeScript", "Rust", "libp2p", "LLM"],
-    highlights: [],
-  },
-  {
-    period: "2025 – PRESENT",
-    title: "N高等学校",
-    org: "在学",
-    description: "",
-    tags: [],
-  },
-  {
-    period: "15 February 2025",
-    title: "Open Hack U 2025 Nagoya",
-    org: "Hackathon",
-    description:
-      "最優秀賞、HappyHacking賞受賞。LLMを用いた物理問題可視化Webアプリを開発。",
-    tags: ["Next.js", "Python", "FastAPI", "LLM"],
-    highlights: ["最優秀賞", "HappyHacking賞"],
-  },
-  {
     period: "June 2025",
     title: "Hack 1 グランプリ",
     org: "Hackathon",
@@ -142,12 +117,37 @@ export const timeline: TimelineItem[] = [
     highlights: [],
   },
   {
+    period: "15 February 2025",
+    title: "Open Hack U 2025 Nagoya",
+    org: "Hackathon",
+    description:
+      "最優秀賞、HappyHacking賞受賞。LLMを用いた物理問題可視化Webアプリを開発。",
+    tags: ["Next.js", "Python", "FastAPI", "LLM"],
+    highlights: ["最優秀賞", "HappyHacking賞"],
+  },
+  {
     period: "January - March 2025",
     title: "Startup Dragongate 2025",
     org: "Hackathon",
     description: "Startup Dragongate 2025に参加。",
     tags: ["Hackathon", "Startup"],
     highlights: [],
+  },
+  {
+    period: "2025 – Present",
+    title: "未踏ジュニア 25年度採択",
+    org: "Mitou Junior.",
+    description:
+      "独立したLLMエージェントを複数体連携させ、会話することができるバックエンドフレームワークの開発。",
+    tags: ["TypeScript", "Rust", "libp2p", "LLM"],
+    highlights: [],
+  },
+  {
+    period: "2025 – PRESENT",
+    title: "N高等学校",
+    org: "在学",
+    description: "",
+    tags: [],
   },
   {
     period: "2025",
