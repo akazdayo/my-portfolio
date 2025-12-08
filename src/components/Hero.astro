@@ -25,12 +25,14 @@ import { ArrowRight, Mail } from "@lucide/astro";
     >
       View Work <ArrowRight class="ml-2 h-4 w-4" />
     </Button>
-    <Button
-      size="lg"
-      variant="outline"
-      className="rounded-full border-[#e7e1d7] text-[#2f3137] bg-white/60 hover:bg-white"
-    >
-      Contact <Mail class="ml-2 h-4 w-4" />
-    </Button>
+    <a href="mailto:me@odango.app">
+      <Button
+        size="lg"
+        variant="outline"
+        className="rounded-full border-[#e7e1d7] text-[#2f3137] bg-white/60 hover:bg-white"
+      >
+        Contact <Mail class="ml-2 h-4 w-4" />
+      </Button>
+    </a>
   </div>
 </section>
