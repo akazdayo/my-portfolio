@@ -4,32 +4,32 @@ import { ArrowRight, Mail } from "@lucide/astro";
 ---
 
 <section
-  class="flex flex-col items-center justify-center text-center py-24 md:py-36 px-6"
+  class="flex flex-col items-center justify-center text-center py-16 sm:py-24 md:py-36 px-4 sm:px-6"
 >
-  <span class="text-sm tracking-wide text-[#a27e48] mb-5">
+  <span class="text-xs sm:text-sm tracking-wide text-[#a27e48] mb-4 sm:mb-5">
     KAWAII-driven Full-Stack / Nostr lover
   </span>
 
   <h2
-    class="text-5xl md:text-6xl font-semibold leading-tight mb-5 text-[#2f3137]"
+    class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold leading-tight mb-4 sm:mb-5 text-[#2f3137]"
   >
     にゃーんで作る
   </h2>
-  <p class="text-base md:text-lg text-[#6b7280] max-w-2xl mb-8">
+  <p class="text-sm sm:text-base md:text-lg text-[#6b7280] max-w-2xl mb-6 sm:mb-8 px-4">
     にゃーんから始まる体験を、軽くやさしく、世界へ。
   </p>
-  <div class="flex gap-3">
+  <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto px-4 sm:px-0">
     <Button
       size="lg"
-      className="rounded-full bg-[#d97706] hover:bg-[#b45309] text-white px-6"
+      className="rounded-full bg-[#d97706] hover:bg-[#b45309] text-white px-6 w-full sm:w-auto"
     >
       View Work <ArrowRight class="ml-2 h-4 w-4" />
     </Button>
-    <a href="mailto:me@odango.app">
+    <a href="mailto:me@odango.app" class="w-full sm:w-auto">
       <Button
         size="lg"
         variant="outline"
-        className="rounded-full border-[#e7e1d7] text-[#2f3137] bg-white/60 hover:bg-white"
+        className="rounded-full border-[#e7e1d7] text-[#2f3137] bg-white/60 hover:bg-white w-full"
       >
         Contact <Mail class="ml-2 h-4 w-4" />
       </Button>
