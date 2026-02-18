@@ -75,6 +75,14 @@ export const projects: Project[] = [
 ];
 
 export const timeline: TimelineItem[] = [
+    {
+    period: "17 February 2026",
+    title: "動くWebアプリコンテスト 2025 冬",
+    org: "角川ドワンゴ学園",
+    description: "作品「PixelArt-Converter」で優秀賞を受賞",
+    tags: ["Contest"],
+    highlights: ["優秀賞"],
+  },
   {
     period: "7 December 2025",
     title: "技育博2025 Vol. 5",
