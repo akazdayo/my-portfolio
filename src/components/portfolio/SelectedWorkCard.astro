@@ -10,10 +10,10 @@ const { project } = Astro.props as Props;
 ---
 
 <article
-  class="bg-white/80 backdrop-blur border border-[#e7e1d7] rounded-2xl shadow-sm hover:shadow transition-shadow"
+  class="bg-white/80 backdrop-blur border border-site-border rounded-2xl shadow-sm hover:shadow transition-shadow"
 >
   <div
-    class="h-36 rounded-t-2xl bg-gradient-to-br from-[#fff7ed] via-white to-[#fef3c7] border-b border-[#fae8c8]"
+    class="h-36 rounded-t-2xl bg-gradient-to-br from-warm-50 via-white to-warm-100 border-b border-tag-border"
   >
     <Image
       class="h-full w-full object-cover rounded-t-2xl"
@@ -26,14 +26,14 @@ const { project } = Astro.props as Props;
     />
   </div>
   <div class="p-6">
-    <h4 class="text-lg font-semibold mb-1 text-[#2f3137]">{project.title}</h4>
-    <p class="text-[#6b7280] text-sm mb-4">{project.blurb}</p>
-    <p class="text-[#4b5563] leading-relaxed mb-5">{project.description}</p>
+    <h4 class="text-lg font-semibold mb-1 text-site-text">{project.title}</h4>
+    <p class="text-site-muted text-sm mb-4">{project.blurb}</p>
+    <p class="text-site-body leading-relaxed mb-5">{project.description}</p>
 
     <div class="flex flex-wrap gap-2 mb-5">
       {
         project.tech.map((tech) => (
-          <span class="inline-flex items-center gap-2 rounded-full border border-[#fae8c8] bg-[#fffbeb] px-3 py-1 text-sm text-[#a16207]">
+          <span class="inline-flex items-center gap-2 rounded-full border border-tag-border bg-tag-bg px-3 py-1 text-sm text-tag-text">
             {tech}
           </span>
         ))
@@ -44,7 +44,7 @@ const { project } = Astro.props as Props;
       {
         project.links.map((link) => (
           <a
-            class="inline-flex items-center rounded-full border border-[#e7e1d7] bg-white px-3 py-1 text-sm text-[#2f3137] hover:bg-[#fff7ed]"
+            class="inline-flex items-center rounded-full border border-site-border bg-white px-3 py-1 text-sm text-site-text hover:bg-warm-50"
             href={link.href}
           >
             {link.icon === "github" ? (
