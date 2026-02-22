@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Personal portfolio site built with Astro, React, and Tailwind CSS v4. Deployed to Cloudflare Pages using Wrangler. Dynamically fetches and displays GitHub repositories at build time.
+Personal portfolio site built with Astro, React, and Tailwind CSS v4. Deployed to Cloudflare Pages using Wrangler. GitHub repositories are fetched client-side from the GitHub REST API.
 
 ## Commands
 
@@ -12,7 +12,7 @@ Personal portfolio site built with Astro, React, and Tailwind CSS v4. Deployed t
 
 ```bash
 pnpm dev                    # Start dev server at localhost:4321
-pnpm build                  # Build for production (auto-runs fetch-repos.mjs prebuild)
+pnpm build                  # Build for production
 pnpm preview                # Preview production build with Wrangler
 pnpm knip                   # Check for unused dependencies and exports
 ```
@@ -28,13 +28,13 @@ pnpm knip                   # Check for unused dependencies and exports
 
 **Styling:** Tailwind CSS v4 (via Vite plugin), custom color scheme (`#f7f3ee` background, `#2f3137` text)
 
-**Build-time Data Fetching:**
+**Client-side Data Fetching:**
 
-- `scripts/fetch-repos.mjs` runs before build (prebuild hook)
-- Fetches repos from GitHub API for user specified in `PUBLIC_GITHUB_USERNAME` env var
-- Also fetches extra repos specified in `GITHUB_EXTRA_REPOS` (comma-separated `owner/repo` format)
-- Outputs merged/deduplicated results to `public/repos.json`
-- React component (`RepoSection.tsx`) reads this static JSON at runtime
+- `RepoSection.tsx` fetches repositories directly from the GitHub REST API at runtime (hydrated with `client:idle`)
+- Fetches user repos via `api.github.com/users/{username}/repos` with pagination
+- Extra repos fetched individually via `api.github.com/repos/{owner}/{repo}`
+- Results are merged, deduplicated, and rendered with skeleton loading states
+- Unauthenticated API: 60 requests/hour per IP
 
 **Page Structure (src/pages/index.astro):**
 
@@ -42,20 +42,17 @@ pnpm knip                   # Check for unused dependencies and exports
 2. Hero
 3. TimelineSection
 4. AboutSection
-5. RepoSection (React, hydrated with `client:idle`)
+5. RepoSection (React, hydrated with `client:idle`, fetches from GitHub API)
 6. ContactSection
 7. PageFooter
 
 **Environment Variables:**
 
 - `PUBLIC_GITHUB_USERNAME` - GitHub username for repo fetching (required)
-- `GITHUB_REPOS_PER_PAGE` - API pagination (default: 100)
-- `GITHUB_REPOS_OUTPUT` - Output filename (default: repos.json)
-- `GITHUB_EXTRA_REPOS` - Comma-separated list of additional repos to include (e.g., `user1/repo1,user2/repo2`)
+- `PUBLIC_GITHUB_EXTRA_REPOS` - Comma-separated list of additional repos to include (e.g., `user1/repo1,user2/repo2`)
 
 **Key Files:**
 
-- `scripts/fetch-repos.mjs` - Repository data fetching logic
-- `src/components/portfolio/RepoSection.tsx` - Repository display with search/filter/sort
+- `src/components/portfolio/RepoSection.tsx` - Repository fetching, display with search/filter/sort
 - `astro.config.mjs` - Astro configuration (React, Tailwind, Cloudflare adapter)
 - `wrangler.jsonc` - Cloudflare deployment config

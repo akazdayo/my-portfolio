@@ -25,5 +25,4 @@ pnpm-debug.log*
 
 .wrangler/
 
-public/repos.json
 .envrc
