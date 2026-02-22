@@ -89,14 +89,14 @@ export default function RepoSection() {
     setVisible((v) => Math.min(v + 9, filteredSorted.length));
 
   return (
-    <section className="px-4 sm:px-6 md:px-12 py-12 sm:py-16 bg-white/60 border-y border-[#e7e1d7]">
+    <section className="px-4 sm:px-6 md:px-12 py-12 sm:py-16 bg-white/60 border-y border-site-border">
       <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-6">
         <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold">All Repositories</h3>
         {PROFILE_URL && (
           <a
             href={PROFILE_URL}
             target="_blank"
-            className="text-sm text-[#b45309] inline-flex items-center gap-2"
+            className="text-sm text-site-accent-hover inline-flex items-center gap-2"
             rel="noreferrer"
           >
             <Github className="h-4 w-4" /> View on GitHub
@@ -105,8 +105,8 @@ export default function RepoSection() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-        <label className="sm:col-span-2 flex items-center gap-2 rounded-full border border-[#e7e1d7] bg-white px-4 py-2">
-          <Search className="h-4 w-4 text-[#6b7280]" />
+        <label className="sm:col-span-2 flex items-center gap-2 rounded-full border border-site-border bg-white px-4 py-2">
+          <Search className="h-4 w-4 text-site-muted" />
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
@@ -118,7 +118,7 @@ export default function RepoSection() {
         <select
           value={lang}
           onChange={(e) => setLang(e.target.value)}
-          className="rounded-full border border-[#e7e1d7] bg-white px-4 py-2 text-sm"
+          className="rounded-full border border-site-border bg-white px-4 py-2 text-sm"
         >
           {languages.map((l) => (
             <option key={l} value={l}>
@@ -130,7 +130,7 @@ export default function RepoSection() {
         <select
           value={sort}
           onChange={(e) => setSort(e.target.value as typeof sort)}
-          className="rounded-full border border-[#e7e1d7] bg-white px-4 py-2 text-sm"
+          className="rounded-full border border-site-border bg-white px-4 py-2 text-sm"
         >
           <option value="updated">Sort: Updated</option>
           <option value="stars">Sort: Stars</option>
@@ -138,7 +138,7 @@ export default function RepoSection() {
         </select>
       </div>
 
-      <p className="text-sm text-[#6b7280] mb-4">
+      <p className="text-sm text-site-muted mb-4">
         {filteredSorted.length} repositories • Build-time snapshot
       </p>
 
@@ -154,23 +154,23 @@ export default function RepoSection() {
               className="block"
               rel="noreferrer"
             >
-              <Card className="bg-white/80 backdrop-blur border-[#e7e1d7] rounded-2xl shadow-sm hover:shadow transition-shadow">
+              <Card className="bg-white/80 backdrop-blur border-site-border rounded-2xl shadow-sm hover:shadow transition-shadow">
                 <CardContent className="p-6">
                   <div className="mb-3 flex items-center justify-between">
                     <h4 className="text-base md:text-lg font-semibold truncate mr-2">
                       {displayName}
                     </h4>
                     {r.language && (
-                      <span className="text-xs rounded-full border border-[#fae8c8] bg-[#fffbeb] px-2 py-1 text-[#a16207]">
+                      <span className="text-xs rounded-full border border-tag-border bg-tag-bg px-2 py-1 text-tag-text">
                         {r.language}
                       </span>
                     )}
                   </div>
-                  <p className="text-[#6b7280] text-sm line-clamp-2 min-h-[2.5rem]">
+                  <p className="text-site-muted text-sm line-clamp-2 min-h-[2.5rem]">
                     {r.description || "No description"}
                   </p>
 
-                  <div className="mt-4 flex items-center gap-4 text-sm text-[#6b7280]">
+                  <div className="mt-4 flex items-center gap-4 text-sm text-site-muted">
                     <span className="inline-flex items-center gap-1">
                       <Star className="h-4 w-4" />
                       {r.stargazers_count}
@@ -195,7 +195,7 @@ export default function RepoSection() {
         <div className="mt-8 flex items-center justify-center">
           <Button
             onClick={showMore}
-            className="rounded-full bg-[#d97706] hover:bg-[#b45309] text-white px-6"
+            className="rounded-full bg-site-accent hover:bg-site-accent-hover text-white px-6"
           >
             Show more
           </Button>
@@ -203,7 +203,7 @@ export default function RepoSection() {
       )}
 
       {loading && (
-        <p className="mt-6 text-sm text-[#6b7280]">Loading repositories…</p>
+        <p className="mt-6 text-sm text-site-muted">Loading repositories…</p>
       )}
       {error && <p className="mt-4 text-sm text-red-600">{error}</p>}
     </section>

@@ -39,9 +39,41 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Site design tokens */
+  --color-site-bg: var(--site-bg);
+  --color-site-text: var(--site-text);
+  --color-site-border: var(--site-border);
+  --color-site-accent: var(--site-accent);
+  --color-site-accent-hover: var(--site-accent-hover);
+  --color-site-muted: var(--site-muted);
+  --color-site-body: var(--site-body);
+  --color-site-subtle: var(--site-subtle);
+  --color-tag-text: var(--tag-text);
+  --color-tag-border: var(--tag-border);
+  --color-tag-bg: var(--tag-bg);
+  --color-timeline-dot: var(--timeline-dot);
+  --color-warm-50: var(--warm-50);
+  --color-warm-100: var(--warm-100);
 }
 
 :root {
+  /* Site design tokens */
+  --site-bg: #f7f3ee;
+  --site-text: #2f3137;
+  --site-border: #e7e1d7;
+  --site-accent: #d97706;
+  --site-accent-hover: #b45309;
+  --site-muted: #6b7280;
+  --site-body: #4b5563;
+  --site-subtle: #a27e48;
+  --tag-text: #a16207;
+  --tag-border: #fae8c8;
+  --tag-bg: #fffbeb;
+  --timeline-dot: #ffedd5;
+  --warm-50: #fff7ed;
+  --warm-100: #fef3c7;
+
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
