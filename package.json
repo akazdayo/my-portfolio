@@ -4,10 +4,9 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/fetch-repos.mjs && astro build",
+    "build": "astro build",
     "preview": "wrangler dev",
     "astro": "astro",
-    "prebuild": "node scripts/fetch-repos.mjs",
     "lint": "oxlint .",
     "format": "prettier --write .",
     "check": "oxlint . --fix && prettier . --write"
