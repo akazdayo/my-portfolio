@@ -1,18 +1,42 @@
 ---
+const pathname = Astro.url.pathname;
+const navItems = [
+  { href: "/#about", label: "About" },
+  { href: "/#timeline", label: "Timeline" },
+  { href: "/#work", label: "Work" },
+  { href: "/#contact", label: "Contact" },
+  { href: "/known", label: "Known" },
+];
 
+const isActive = (href: string) => {
+  if (href === "/known") return pathname.startsWith("/known");
+  return pathname === "/" && href.startsWith("/#");
+};
 ---
 
 <header
   class="flex justify-between items-center px-4 sm:px-6 md:px-10 lg:px-14 py-4 md:py-5 border-b border-site-border sticky top-0 bg-site-bg/80 backdrop-blur z-20"
 >
-  <h1 class="text-lg sm:text-xl md:text-2xl font-semibold tracking-tight">🍡.app</h1>
+  <a href="/" class="text-lg sm:text-xl md:text-2xl font-semibold tracking-tight text-site-text">
+    🍡.app
+  </a>
 
   <!-- Desktop Navigation -->
   <nav class="hidden sm:flex gap-4 md:gap-7 text-sm md:text-base text-site-muted">
-    <a href="#about" class="hover:text-site-text transition">About</a>
-    <a href="#timeline" class="hover:text-site-text transition">Timeline</a>
-    <a href="#work" class="hover:text-site-text transition">Work</a>
-    <a href="#contact" class="hover:text-site-text transition">Contact</a>
+    {
+      navItems.map(({ href, label }) => (
+        <a
+          href={href}
+          class:list={[
+            "transition hover:text-site-text",
+            isActive(href) && "text-site-text",
+          ]}
+          aria-current={isActive(href) ? "page" : undefined}
+        >
+          {label}
+        </a>
+      ))
+    }
   </nav>
 
   <!-- Mobile Menu Button -->
@@ -33,10 +57,20 @@
   class="hidden sm:hidden fixed top-[57px] left-0 right-0 bg-site-bg border-b border-site-border z-10 shadow-lg"
 >
   <div class="flex flex-col py-4 px-4 gap-4 text-site-muted">
-    <a href="#about" class="hover:text-site-text transition py-2 mobile-menu-link">About</a>
-    <a href="#timeline" class="hover:text-site-text transition py-2 mobile-menu-link">Timeline</a>
-    <a href="#work" class="hover:text-site-text transition py-2 mobile-menu-link">Work</a>
-    <a href="#contact" class="hover:text-site-text transition py-2 mobile-menu-link">Contact</a>
+    {
+      navItems.map(({ href, label }) => (
+        <a
+          href={href}
+          class:list={[
+            "py-2 transition hover:text-site-text mobile-menu-link",
+            isActive(href) && "text-site-text",
+          ]}
+          aria-current={isActive(href) ? "page" : undefined}
+        >
+          {label}
+        </a>
+      ))
+    }
   </div>
 </nav>
 

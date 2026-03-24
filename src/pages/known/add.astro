@@ -1,0 +1,32 @@
+---
+import Header from "@/components/Header.astro";
+import KnownAddForm from "@/components/portfolio/KnownAddForm";
+import PageFooter from "@/components/portfolio/PageFooter.astro";
+import Layout from "@/layouts/Layout.astro";
+---
+
+<Layout title="Known Add | あかず" description="Known の追加ページ">
+  <div class="min-h-screen bg-site-bg text-site-text antialiased">
+    <Header />
+
+    <main>
+      <section class="px-4 sm:px-6 md:px-12 pt-16 sm:pt-24 md:pt-32 pb-8 sm:pb-10 text-center">
+        <span class="text-xs sm:text-sm tracking-wide text-site-subtle mb-4 sm:mb-5 block">
+          Authenticated directory update
+        </span>
+        <h1
+          class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold leading-tight mb-4 sm:mb-5 text-site-text"
+        >
+          Add To Known
+        </h1>
+        <p class="text-sm sm:text-base md:text-lg text-site-muted max-w-2xl mx-auto">
+          FIDO2 キーで認証して、Known に人を追加します。
+        </p>
+      </section>
+
+      <KnownAddForm client:load />
+    </main>
+
+    <PageFooter />
+  </div>
+</Layout>
