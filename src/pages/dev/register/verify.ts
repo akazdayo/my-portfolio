@@ -26,7 +26,7 @@ function jsonError(message: string, status = 400) {
 
 export const POST: APIRoute = async ({ cookies, request }) => {
   const token = cookies.get(DEV_REGISTRATION_COOKIE)?.value;
-  const pendingRegistration = consumePendingRegistration(token);
+  const pendingRegistration = await consumePendingRegistration(token);
 
   cookies.delete(DEV_REGISTRATION_COOKIE, {
     path: "/dev/register",

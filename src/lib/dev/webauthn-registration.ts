@@ -5,6 +5,8 @@ export const DEV_REGISTRATION_RP_NAME = "odango.app Dev WebAuthn Registration";
 
 const PRODUCTION_RP_ID = "odango.app";
 const CHALLENGE_TTL_MS = 10 * 60 * 1000;
+const DEV_REGISTRATION_SIGNING_SECRET =
+  "delete-this-webauthn-dev-route-after-registration";
 
 type PendingRegistration = {
   challenge: string;
@@ -13,10 +15,15 @@ type PendingRegistration = {
   createdAt: number;
 };
 
-const pendingRegistrations = new Map<string, PendingRegistration>();
+const textEncoder = new TextEncoder();
+const textDecoder = new TextDecoder();
 
-function randomBytes(size: number): Uint8Array {
-  return crypto.getRandomValues(new Uint8Array(size));
+function randomBytes(size: number): Uint8Array<ArrayBuffer> {
+  const bytes = new Uint8Array(new ArrayBuffer(size));
+
+  crypto.getRandomValues(bytes);
+
+  return bytes;
 }
 
 function isLocalhost(hostname: string): boolean {
@@ -29,52 +36,97 @@ function isExpired(entry: PendingRegistration): boolean {
   return Date.now() - entry.createdAt > CHALLENGE_TTL_MS;
 }
 
-function cleanupExpiredRegistrations() {
-  for (const [token, entry] of pendingRegistrations.entries()) {
-    if (isExpired(entry)) {
-      pendingRegistrations.delete(token);
-    }
-  }
+async function getSigningKey() {
+  return crypto.subtle.importKey(
+    "raw",
+    textEncoder.encode(DEV_REGISTRATION_SIGNING_SECRET),
+    {
+      hash: "SHA-256",
+      name: "HMAC",
+    },
+    false,
+    ["sign", "verify"],
+  );
+}
+
+function encodeRegistrationPayload(payload: PendingRegistration): string {
+  return isoBase64URL.fromBuffer(textEncoder.encode(JSON.stringify(payload)));
+}
+
+function decodeRegistrationPayload(payload: string): PendingRegistration {
+  return JSON.parse(
+    textDecoder.decode(isoBase64URL.toBuffer(payload)),
+  ) as PendingRegistration;
+}
+
+async function signRegistrationPayload(payload: string): Promise<string> {
+  const signature = await crypto.subtle.sign(
+    "HMAC",
+    await getSigningKey(),
+    textEncoder.encode(payload),
+  );
+
+  return isoBase64URL.fromBuffer(new Uint8Array(signature));
+}
+
+async function verifyRegistrationPayload(
+  payload: string,
+  signature: string,
+): Promise<boolean> {
+  return crypto.subtle.verify(
+    "HMAC",
+    await getSigningKey(),
+    isoBase64URL.toBuffer(signature),
+    textEncoder.encode(payload),
+  );
 }
 
 export function getWebAuthnRPID(url: URL): string {
   return isLocalhost(url.hostname) ? url.hostname : PRODUCTION_RP_ID;
 }
 
-export function generateRegistrationUserID(): Uint8Array {
+export function generateRegistrationUserID(): Uint8Array<ArrayBuffer> {
   return randomBytes(32);
 }
 
-export function createPendingRegistration(input: {
+export async function createPendingRegistration(input: {
   challenge: string;
   url: URL;
-}): string {
-  cleanupExpiredRegistrations();
-
-  const token = isoBase64URL.fromBuffer(randomBytes(32));
-
-  pendingRegistrations.set(token, {
+}): Promise<string> {
+  const payload = encodeRegistrationPayload({
     challenge: input.challenge,
     expectedOrigin: input.url.origin,
     expectedRPID: getWebAuthnRPID(input.url),
     createdAt: Date.now(),
   });
 
-  return token;
+  const signature = await signRegistrationPayload(payload);
+
+  return `${payload}.${signature}`;
 }
 
-export function consumePendingRegistration(token: string | undefined) {
-  cleanupExpiredRegistrations();
-
+export async function consumePendingRegistration(
+  token: string | undefined,
+): Promise<PendingRegistration | undefined> {
   if (!token) {
     return undefined;
   }
 
-  const entry = pendingRegistrations.get(token);
+  const [payload, signature] = token.split(".");
 
-  pendingRegistrations.delete(token);
+  if (!payload || !signature) {
+    return undefined;
+  }
 
-  if (!entry || isExpired(entry)) {
+  const isValid = await verifyRegistrationPayload(payload, signature);
+
+  if (!isValid) {
+    return undefined;
+  }
+
+  const entry = decodeRegistrationPayload(payload);
+
+  if (isExpired(entry)) {
     return undefined;
   }
 

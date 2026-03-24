@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "wrangler dev",
+    "preview": "astro build && wrangler dev",
     "astro": "astro",
     "lint": "oxlint .",
     "format": "prettier --write .",

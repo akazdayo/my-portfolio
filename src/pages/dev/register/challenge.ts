@@ -28,7 +28,7 @@ export const GET: APIRoute = async ({ cookies, url }) => {
     userName: "dev-register@odango.app",
   });
 
-  const token = createPendingRegistration({
+  const token = await createPendingRegistration({
     challenge: options.challenge,
     url,
   });
