@@ -1,0 +1,10 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import KnownSection from "@/components/portfolio/KnownSection";
+---
+
+<Layout title="Known | あかず" description="リアルで会ったことがある人の一覧">
+  <main class="min-h-screen bg-site-bg">
+    <KnownSection client:load />
+  </main>
+</Layout>
