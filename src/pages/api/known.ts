@@ -8,6 +8,7 @@ export const prerender = false;
 type KnownEntry = {
   name: string;
   addedAt: string;
+  signature: string;
 };
 
 export async function GET(context: APIContext) {
@@ -116,7 +117,11 @@ export async function POST(context: APIContext) {
     // Add name to the list
     const data = await KNOWN_KV.get("known:names");
     const names: KnownEntry[] = data ? JSON.parse(data) : [];
-    names.push({ name: name.trim(), addedAt: new Date().toISOString() });
+    names.push({
+      name: name.trim(),
+      addedAt: new Date().toISOString(),
+      signature: assertion.response.signature,
+    });
     await KNOWN_KV.put("known:names", JSON.stringify(names));
 
     return new Response(JSON.stringify({ ok: true }), {

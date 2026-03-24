@@ -123,6 +123,7 @@ describe("FIDO2 /known E2E", () => {
     expect(listData.names).toHaveLength(1);
     expect(listData.names[0].name).toBe("Alice");
     expect(listData.names[0].addedAt).toBeTruthy();
+    expect(listData.names[0].signature).toBeTruthy();
   });
 
   it("adds multiple names sequentially", async () => {
@@ -143,6 +144,9 @@ describe("FIDO2 /known E2E", () => {
       "Bob",
       "Charlie",
     ]);
+    expect(
+      data.names.every((n: { signature?: string }) => Boolean(n.signature)),
+    ).toBe(true);
   });
 
   // ---------- Challenge consumed (one-time use) ----------

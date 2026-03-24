@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
-import { CalendarDays, Users } from "lucide-react";
+import { CalendarDays, KeyRound, Users } from "lucide-react";
 
 type KnownEntry = {
   name: string;
   addedAt: string;
+  signature: string;
 };
 
 export default function KnownSection() {
@@ -83,14 +84,26 @@ export default function KnownSection() {
                   {names.map((entry, i) => (
                     <li key={`${entry.name}-${entry.addedAt}-${i}`}>
                       <Card className="border-site-border bg-site-bg/70 shadow-none">
-                        <CardContent className="flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:justify-between">
-                          <span className="text-base font-medium text-site-text sm:text-lg">
-                            {entry.name}
-                          </span>
-                          <span className="inline-flex items-center gap-2 text-sm text-site-muted">
-                            <CalendarDays className="h-4 w-4" />
-                            {formatDate(entry.addedAt)}
-                          </span>
+                        <CardContent className="flex flex-col gap-4 py-5">
+                          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                            <span className="text-base font-medium text-site-text sm:text-lg">
+                              {entry.name}
+                            </span>
+                            <span className="inline-flex items-center gap-2 text-sm text-site-muted">
+                              <CalendarDays className="h-4 w-4" />
+                              {formatDate(entry.addedAt)}
+                            </span>
+                          </div>
+
+                          <div className="rounded-2xl border border-site-border bg-white/80 p-4">
+                            <div className="mb-2 inline-flex items-center gap-2 text-sm font-medium text-site-body">
+                              <KeyRound className="h-4 w-4 text-site-accent" />
+                              <span>Signature</span>
+                            </div>
+                            <code className="block break-all text-xs leading-6 text-site-muted sm:text-sm">
+                              {entry.signature}
+                            </code>
+                          </div>
                         </CardContent>
                       </Card>
                     </li>
