@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
-import { CalendarDays, KeyRound, Users } from "lucide-react";
+import { CalendarDays, Users } from "lucide-react";
 
 type KnownEntry = {
   name: string;
@@ -12,6 +12,7 @@ export default function KnownSection() {
   const [names, setNames] = useState<KnownEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [openSignatureKey, setOpenSignatureKey] = useState<string | null>(null);
 
   const fetchNames = useCallback(async () => {
     setError(null);
@@ -81,33 +82,52 @@ export default function KnownSection() {
                 </div>
               ) : (
                 <ul className="space-y-3">
-                  {names.map((entry, i) => (
-                    <li key={`${entry.name}-${entry.addedAt}-${i}`}>
-                      <Card className="border-site-border bg-site-bg/70 shadow-none">
-                        <CardContent className="flex flex-col gap-4 py-5">
-                          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                            <span className="text-base font-medium text-site-text sm:text-lg">
-                              {entry.name}
-                            </span>
-                            <span className="inline-flex items-center gap-2 text-sm text-site-muted">
-                              <CalendarDays className="h-4 w-4" />
-                              {formatDate(entry.addedAt)}
-                            </span>
-                          </div>
+                  {names.map((entry, i) => {
+                    const entryKey = `${entry.name}-${entry.addedAt}-${i}`;
 
-                          <div className="rounded-2xl border border-site-border bg-white/80 p-4">
-                            <div className="mb-2 inline-flex items-center gap-2 text-sm font-medium text-site-body">
-                              <KeyRound className="h-4 w-4 text-site-accent" />
-                              <span>Signature</span>
+                    return (
+                      <li key={entryKey}>
+                        <Card className="border-site-border bg-site-bg/70 shadow-none">
+                          <CardContent className="flex flex-col gap-4 py-5">
+                            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                              <span className="text-base font-medium text-site-text sm:text-lg">
+                                {entry.name}
+                              </span>
+                              <div className="flex items-center gap-3 self-start sm:self-auto">
+                                <span className="inline-flex items-center gap-2 text-sm text-site-muted">
+                                  <CalendarDays className="h-4 w-4" />
+                                  {formatDate(entry.addedAt)}
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setOpenSignatureKey((current) =>
+                                      current === entryKey ? null : entryKey,
+                                    )}
+                                  aria-expanded={openSignatureKey === entryKey}
+                                  aria-label={`${entry.name} の署名を表示`}
+                                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-site-border bg-white/80 text-lg transition hover:border-site-accent hover:bg-white"
+                                >
+                                  <span aria-hidden="true">🔐</span>
+                                </button>
+                              </div>
                             </div>
-                            <code className="block break-all text-xs leading-6 text-site-muted sm:text-sm">
-                              {entry.signature}
-                            </code>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    </li>
-                  ))}
+
+                            {openSignatureKey === entryKey && (
+                              <div className="rounded-2xl border border-site-border bg-white/80 p-4">
+                                <div className="mb-2 text-sm font-medium text-site-body">
+                                  Signature
+                                </div>
+                                <code className="block break-all text-xs leading-6 text-site-muted sm:text-sm">
+                                  {entry.signature}
+                                </code>
+                              </div>
+                            )}
+                          </CardContent>
+                        </Card>
+                      </li>
+                    );
+                  })}
                 </ul>
               )}
             </div>
