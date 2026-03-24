@@ -8,4 +8,10 @@
     "binding": "ASSETS",
     "directory": "./dist",
   },
+  "kv_namespaces": [
+    {
+      "binding": "KNOWN_KV",
+      "id": "<YOUR_KV_NAMESPACE_ID>",
+    },
+  ],
 }
